@@ -40,7 +40,7 @@ namespace BG_Games.Card_Game_Core.Cards.Factories
         private Card CreateSpell(CardInfo info, Player.Player owner)
         {
             SpellCardInfo spellInfo = info as SpellCardInfo;
-            _container.Inject(spellInfo.LogicFactory);
+            if (!(spellInfo is CartaBase)) _container.Inject(spellInfo.LogicFactory);
 
             SpellCard instance = _container.InstantiatePrefabForComponent<SpellCard>(_spellPrefab,owner.CardsParent);
             instance.InitInfo(spellInfo);

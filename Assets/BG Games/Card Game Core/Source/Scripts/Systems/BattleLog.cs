@@ -29,7 +29,7 @@ namespace BG_Games.Card_Game_Core.Systems
         {
             string player = GetAuthorTitle(owner);
             string message = LocalizationData.GetLocalized(LocalizationData.KeyPrefixes.LogPlayCard, _battleLogTable);
-            message = String.Format(message, player, card.Name.GetLocalizedString());
+            message = String.Format(message, player, card.NombreVisible);
 
             OnAddedMessage?.Invoke(message, owner);
         }
@@ -37,7 +37,7 @@ namespace BG_Games.Card_Game_Core.Systems
         public void LogAttack(CardInfo card, CardInfo target, PlayerId owner)
         {
             string message = LocalizationData.GetLocalized(LocalizationData.KeyPrefixes.LogAttack, _battleLogTable);
-            message = String.Format(message, card.Name.GetLocalizedString(), target.Name.GetLocalizedString());
+            message = String.Format(message, card.NombreVisible, target.NombreVisible);
 
             OnAddedMessage?.Invoke(message, owner);
         }
@@ -45,8 +45,8 @@ namespace BG_Games.Card_Game_Core.Systems
         public void LogHeroAbility(HeroCardInfo hero, CardInfo target, PlayerId owner)
         {
             string message = LocalizationData.GetLocalized(LocalizationData.KeyPrefixes.LogPlayHeroAbilityOnCard, _battleLogTable);
-            message = String.Format(message, hero.Name.GetLocalizedString(), hero.AbillityName.GetLocalizedString(),
-                target.Name.GetLocalizedString());
+            message = String.Format(message, hero.NombreVisible, hero.AbillityName.GetLocalizedString(),
+                target.NombreVisible);
 
             OnAddedMessage?.Invoke(message, owner);
         }
@@ -54,7 +54,7 @@ namespace BG_Games.Card_Game_Core.Systems
         public void LogHeroAbility(HeroCardInfo hero, PlayerId owner)
         {
             string message = LocalizationData.GetLocalized(LocalizationData.KeyPrefixes.LogPlayHeroAbility, _battleLogTable);
-            message = String.Format(message, hero.Name.GetLocalizedString(), hero.AbillityName.GetLocalizedString());
+            message = String.Format(message, hero.NombreVisible, hero.AbillityName.GetLocalizedString());
 
             OnAddedMessage?.Invoke(message, owner);
         }
@@ -64,7 +64,7 @@ namespace BG_Games.Card_Game_Core.Systems
             string player = GetAuthorTitle(owner);
 
             string message = LocalizationData.GetLocalized(LocalizationData.KeyPrefixes.LogSpell, _battleLogTable);
-            message = String.Format(message, player, card.Name.GetLocalizedString(), target.Name.GetLocalizedString());
+            message = String.Format(message, player, card.NombreVisible, target.NombreVisible);
 
             OnAddedMessage?.Invoke(message, owner);
         }

@@ -44,6 +44,14 @@ namespace BG_Games.Card_Game_Core.AI
             _aimSystemAI.OnNotSpecifiedTarget += FindRandomTarget;
         }
 
+        [Inject]
+        private void EscucharFinal(MatchEnd fin)
+        {
+            fin.OnWin += StopAllCoroutines;
+            fin.OnDefeat += StopAllCoroutines;
+            fin.OnDraw += StopAllCoroutines;
+        }
+
         private Vector3 FindRandomTarget(IInputNeedyTargetProvider arg)
         {
             Vector3 target;
@@ -105,8 +113,11 @@ namespace BG_Games.Card_Game_Core.AI
             List<int> cardCosts = (from card in _hand.Cards
                                    select card.Cost).ToList();
 
-            List<int> cardIndices = MaxSumSetSelector.FindSubsetWithMaxSum(cardCosts, _energy.Balance);
-            cardIndices = cardIndices.OrderByDescending(index => _hand.Cards[index].Cost).ToList();
+            List<int> cardIndices = MaxSumSetSelector.FindSubsetWithMaxSum(cardCosts, Mathf.Min(_energy.Balance, cardCosts.Sum()));
+            // La mochila omite las cartas gratuitas cuando el saldo es cero.
+            cardIndices = cardIndices.Concat(Enumerable.Range(0, cardCosts.Count)
+                .Where(i => cardCosts[i] == 0)).Distinct()
+                .OrderByDescending(index => cardCosts[index]).ToList();
 
             List<Card> cardsToPlace = new List<Card>();
             foreach (int index in cardIndices)

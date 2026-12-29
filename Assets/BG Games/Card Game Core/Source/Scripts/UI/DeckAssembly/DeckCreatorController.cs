@@ -138,6 +138,7 @@ namespace BG_Games.Card_Game_Core.UI.DeckAssembly
 
         private void ClearCardBars()
         {
+            _definiciones.Clear();
             _cardBars = new List<CardBarController>();
             foreach (Transform cardBar in _layoutGroup.transform)
             {
@@ -145,8 +146,11 @@ namespace BG_Games.Card_Game_Core.UI.DeckAssembly
             }
         }
 
+        private readonly Dictionary<string, CardInfo> _definiciones = new Dictionary<string, CardInfo>();
+
         private void AddCardBar(CardInfo card,int duplicates)
         {
+            _definiciones[card.Id] = card;
             if (UpdateCardCount(card.Id,duplicates) == false)
             {
                 CardBarController createdBar = _factory.Create(card, _layoutGroup.transform);
@@ -187,6 +191,7 @@ namespace BG_Games.Card_Game_Core.UI.DeckAssembly
             else
             {                
                 CardBarController cardBar = _cardBars.Find(card => card.CardId == TakenCard.Info.Id);
+                _definiciones.Remove(card.Info.Id);
                 _cardBars.Remove(cardBar);
 
                 removedDuplicate = false;
@@ -210,6 +215,13 @@ namespace BG_Games.Card_Game_Core.UI.DeckAssembly
 
         private void SaveDeck()
         {
+            if (_deck.IsFull() && _definiciones.Values.Any(c => c is CartaBase)
+                && !_definiciones.Values.Any(c => c is CartaMana && c.Cost == 0))
+            {
+                _deckFullness.text = "Falta fuente de coste 0";
+                _audioSystem.PlayUI(_unaccesSound);
+                return;
+            }
             if (_deck.Name != _deckName.text)
             {                
                 _deckSaveSystem.DeleteDeck(_deck.Name);

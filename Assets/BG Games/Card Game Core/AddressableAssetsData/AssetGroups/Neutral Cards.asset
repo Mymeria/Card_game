@@ -15,6 +15,76 @@ MonoBehaviour:
   m_GroupName: Neutral Cards
   m_GUID: 56bf2827cd415784c97b9086b1b4ebc9
   m_SerializeEntries:
+  - m_GUID: b0da500228c14edd84c76742796f9869
+    m_Address: b0da500228c14edd84c76742796f9869
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - card
+    - neutral
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b846cfe02abd4f71948edee19968e806
+    m_Address: b846cfe02abd4f71948edee19968e806
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - card
+    - neutral
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: acd304f6cff84387b8e7e4f60d798b99
+    m_Address: acd304f6cff84387b8e7e4f60d798b99
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - card
+    - neutral
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9f41e009213542bd9d8f30343ccbe9c5
+    m_Address: 9f41e009213542bd9d8f30343ccbe9c5
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - card
+    - neutral
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bbc783a95f8b4e63a2abe78af909ec02
+    m_Address: bbc783a95f8b4e63a2abe78af909ec02
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - card
+    - neutral
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2909ed85809a4a07b8333e5c3af95840
+    m_Address: 2909ed85809a4a07b8333e5c3af95840
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - card
+    - neutral
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3f942f4f13e740768776d51d92a00c44
+    m_Address: 3f942f4f13e740768776d51d92a00c44
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - card
+    - neutral
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5a10f5d72d3c4a189532f2d33235b2d1
+    m_Address: 5a10f5d72d3c4a189532f2d33235b2d1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - card
+    - neutral
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0ce9a622e4d6412b979da86434eb83c1
+    m_Address: 0ce9a622e4d6412b979da86434eb83c1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - card
+    - neutral
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3769afb28f164fb0b6c0511f56b512d7
+    m_Address: 3769afb28f164fb0b6c0511f56b512d7
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - card
+    - neutral
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 483c7f4ad162e76479e047a0de4209dc
     m_Address: 483c7f4ad162e76479e047a0de4209dc
     m_ReadOnly: 0

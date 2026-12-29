@@ -136,7 +136,11 @@ namespace BG_Games.Card_Game_Core.Player
 
         private void CardPlaced(Card card)
         {
-            _energy.SpendEnergy(card.Cost);
+            if (_actionsLocked || !_energy.SpendEnergy(card.Cost))
+            {
+                CardPlaceCancel(card);
+                return;
+            }
 
             RemoveCard(card);            
 

@@ -24,7 +24,7 @@ namespace BG_Games.Card_Game_Core.UI.DeckAssembly
 
         private void ToMainMenu()
         {
-            _sceneLoader.LoadMainMenu();
+            if (!Barco.BarcoJugador.VolverAlBarco()) _sceneLoader.LoadMainMenu();
         }
     }
 }

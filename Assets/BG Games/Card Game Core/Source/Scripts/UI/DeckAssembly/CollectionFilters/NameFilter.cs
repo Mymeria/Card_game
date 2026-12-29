@@ -14,7 +14,7 @@ namespace BG_Games.Card_Game_Core.UI.DeckAssembly.CollectionFilters
             }
             else
             {
-                string nameLower = info.Name.GetLocalizedStringAsync().Result.ToLower();
+                string nameLower = info.NombreVisible.ToLower();
                 string keyLower = KeyWord.ToLower();
 
                 return nameLower.Contains(keyLower);

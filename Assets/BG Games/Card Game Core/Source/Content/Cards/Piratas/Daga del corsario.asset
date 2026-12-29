@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 1fb25f2b438843319a120cf59b48fb75, type: 3}
+  m_Name: Daga del corsario
+  m_EditorClassIdentifier: 
+  <Id>k__BackingField: acd304f6cff84387b8e7e4f60d798b99
+  <Image>k__BackingField: {fileID: 21300000, guid: b7a6e4b5fd7ff7746a72091552e60134, type: 3}
+  <Race>k__BackingField: 2
+  <Rarity>k__BackingField: 1
+  <Cost>k__BackingField: 1
+  <Hero>k__BackingField: {fileID: 0}
+  <GoldPrice>k__BackingField: 2
+  nombre: Daga del corsario
+  descripcion: Inflige 2 de daño a un enemigo a tu elección.
+  tieneAnimacion: 0
+  referenciaAnimacion: {fileID: 0}
+  <DanoAtaque>k__BackingField: 2
+  <Objetivo>k__BackingField: 2

@@ -24,6 +24,7 @@ namespace BG_Games.Card_Game_Core.Cards.Controllers
         public ITargetProvider TargetProvider { get; protected set; }
         public ISpellLogic SpellLogic { get; private set; }
 
+        [Inject] private IInstantiator fabrica;
         private PlayerHero hero;
         private PlayerHand hand;
         private PlayerEnergy energy;
@@ -48,20 +49,28 @@ namespace BG_Games.Card_Game_Core.Cards.Controllers
 
             Cost = info.Cost;
 
-            TargetProvider = info.GetTargetProvider();
-            SpellLogic = info.GetLogic();
+            if (info is CartaBase carta)
+            {
+                var accion = fabrica.Instantiate<SpellLogic.AccionPirata>(new object[] { carta });
+                TargetProvider = accion.Selector;
+                SpellLogic = accion;
+            }
+            else
+            {
+                TargetProvider = info.GetTargetProvider();
+                SpellLogic = info.GetLogic();
+            }
 
             CardAudio.Init(this);
         }
 
         public override void Placed()
         {
+            HideView();
             TargetProvider.OnAimEnd += EndAiming;
             TargetProvidersUtillity.StartAimWithPos(TargetProvider,hero.Card.Position);
 
             CardAudio.PlaceSound();
-
-            HideView();
         }
 
         private void EndAiming(bool targeted)

@@ -140,11 +140,13 @@ namespace BG_Games.Card_Game_Core.UI.CardInfoHolders
         public void SetLocalizedText()
         {
             if (_nameField != null)
-                _nameField.text = Info.Name.GetLocalizedString();
+                _nameField.text = Info.NombreVisible;
 
             if (_descriptionField != null)
-                _descriptionField.text = Info.Description.GetLocalizedString();
+                _descriptionField.text = Info.DescripcionVisible;
         }
+
+        protected virtual void OnDestroy() => LocalizationSettings.SelectedLocaleChanged -= OnLocaleUpdated;
 
         public void OnLocaleUpdated(Locale locale)
         {

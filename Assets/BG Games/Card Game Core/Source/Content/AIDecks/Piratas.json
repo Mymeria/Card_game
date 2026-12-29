@@ -1,0 +1,19 @@
+{
+  "Name": "Piratas",
+  "Hero": "a83fd9bdde3598c4b8bb4237cff3cd6e",
+  "Race": 0,
+  "Cards": [
+    "3769afb28f164fb0b6c0511f56b512d7",
+    "5a10f5d72d3c4a189532f2d33235b2d1",
+    "2909ed85809a4a07b8333e5c3af95840",
+    "3769afb28f164fb0b6c0511f56b512d7",
+    "5a10f5d72d3c4a189532f2d33235b2d1",
+    "2909ed85809a4a07b8333e5c3af95840",
+    "453b0c6074095434fbd0e3da4f3686ee",
+    "eff3b4041d3dff546b090e3e1b579d85",
+    "e4ecf8984fa0be94180ecf10955ca704",
+    "14dbb621692cc8142a66ec0bad397cec"
+  ],
+  "DefaultSize": 10,
+  "MaxDuplicates": 2
+}

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 1fb25f2b438843319a120cf59b48fb75, type: 3}
+  m_Name: Fuego de cubierta
+  m_EditorClassIdentifier: 
+  <Id>k__BackingField: 9f41e009213542bd9d8f30343ccbe9c5
+  <Image>k__BackingField: {fileID: 21300000, guid: 3c8b963192ee27744bc7deb40253e1ce, type: 3}
+  <Race>k__BackingField: 2
+  <Rarity>k__BackingField: 2
+  <Cost>k__BackingField: 2
+  <Hero>k__BackingField: {fileID: 0}
+  <GoldPrice>k__BackingField: 4
+  nombre: Fuego de cubierta
+  descripcion: Inflige 5 de daño a una unidad enemiga.
+  tieneAnimacion: 0
+  referenciaAnimacion: {fileID: 0}
+  <DanoAtaque>k__BackingField: 5
+  <Objetivo>k__BackingField: 1

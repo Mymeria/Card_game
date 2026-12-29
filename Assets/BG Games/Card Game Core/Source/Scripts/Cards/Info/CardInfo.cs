@@ -24,6 +24,8 @@ namespace BG_Games.Card_Game_Core.Cards.Info
         [field: ScriptableObjectId]
         [field: SerializeField]
         public string Id { get; private set; }
+        public virtual string NombreVisible => Name.GetLocalizedString();
+        public virtual string DescripcionVisible => Description.GetLocalizedString();
 
         [field: SerializeField] public LocalizedString Name { get; private set; }    
         [field: SerializeField] public LocalizedString Description { get; private set; }

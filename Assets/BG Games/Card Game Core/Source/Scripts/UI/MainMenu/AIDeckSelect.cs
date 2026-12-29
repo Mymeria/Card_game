@@ -57,7 +57,7 @@ namespace BG_Games.Card_Game_Core.UI.MainMenu
 
             HeroCardInfo deckHero = Heroes.First(hero => hero.Id == deck.Hero);
             
-            selector.SetName(deckHero.Name.GetLocalizedString());
+            selector.SetName(deck.Name == "Piratas" ? deck.Name : deckHero.Name.GetLocalizedString());
         }
 
         public override void SaveChoose()

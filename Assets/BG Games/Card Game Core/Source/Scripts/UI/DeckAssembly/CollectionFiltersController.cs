@@ -13,7 +13,7 @@ namespace BG_Games.Card_Game_Core.UI.DeckAssembly
         All,
         Unit,
         Spell,
-        Artifact
+        ManaNormal, ManaArriesgado, Ataque, Artifact
     }
 
     class CollectionFiltersController:MonoBehaviour
@@ -56,6 +56,7 @@ namespace BG_Games.Card_Game_Core.UI.DeckAssembly
                     .Add(new TMP_Dropdown.OptionData(LocalizationData
                         .GetLocalized(LocalizationData.KeyPrefixes.Option + option, LocalizationData.UILocalizationTable)));    
             }
+            _typeDropdown.AddOptions(new List<string> { "Maná normal", "Maná arriesgado", "Ataque" });
         }
         
         private void SetRace(int race)
@@ -86,7 +87,13 @@ namespace BG_Games.Card_Game_Core.UI.DeckAssembly
             }
             else
             {
-                SetTypeFilter(null);
+                SetTypeFilter((CardType)type switch
+                {
+                    CardType.ManaNormal => new FiltroPirata<CartaManaNormal>(),
+                    CardType.ManaArriesgado => new FiltroPirata<CartaManaArriesgado>(),
+                    CardType.Ataque => new FiltroPirata<CartaAtaque>(),
+                    _ => null
+                });
             }
             
             _typeDropdown.RefreshShownValue();

@@ -17,6 +17,13 @@ MonoBehaviour:
     m_SerializedData: []
   m_GUID: 05d7f5dde410b22438230151ebc08275
   m_SerializeEntries:
+  - m_GUID: 818cd0419edf4951b6634a62247ef9f9
+    m_Address: 818cd0419edf4951b6634a62247ef9f9
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - deckAI
+    - human
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e575bf895fa729a40a2eb7c7caf36b5b
     m_Address: Main Human
     m_ReadOnly: 0

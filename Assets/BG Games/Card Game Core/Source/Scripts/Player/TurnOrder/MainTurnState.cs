@@ -37,12 +37,13 @@ namespace BG_Games.Card_Game_Core.Player.TurnOrder
             _tableSide.SetLockActions(true);
             _hero.Card.SetLockActions(true);
 
-            _turnSwitch.TurnEnded();
+
         }
 
         public override void EndTurn()
         {
             StateMachine.SwitchState<WaitingTurnState>();
+            _turnSwitch.TurnEnded();
         }
     }
 }

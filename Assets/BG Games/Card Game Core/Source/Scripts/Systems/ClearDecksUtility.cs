@@ -15,7 +15,8 @@ namespace BG_Games.Card_Game_Core.Systems
         {
             if (PlayerPrefs.GetString(DecksVersionKey, "-") != DecksVersion)
             {
-                Clear();
+                // Se pueden guardar mazos desde el barco antes de visitar el menú.
+                // Una versión ausente o diferente no autoriza borrar esos archivos.
                 PlayerPrefs.SetString(DecksVersionKey, DecksVersion);
             }
         }

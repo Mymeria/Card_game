@@ -173,6 +173,7 @@ namespace BG_Games.Card_Game_Core.Player
                     DrawOrder.Add(i);
                 }
 
+                _player.Energy.ConfigurarMazo(_deckCards.Any(c => c is CartaBase), _player.ID);
                 DrawOrder.Shuffle();
             }
         }

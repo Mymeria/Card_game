@@ -1,4 +1,6 @@
 using UnityEngine;
+using Zenject;
+using BG_Games.Card_Game_Core.Systems;
 
 namespace Barco
 {
@@ -14,13 +16,38 @@ namespace Barco
         private float inclinacion;
         private float velocidadVertical;
         private BarcoEstacion objetivo;
-        private BarcoEstacion abierta;
+        private CofreCartas cofre;
+        private bool cambiando;
+        private static Vector3 posicion;
+        private static Quaternion giro;
+        private static float angulo;
+        private static bool volver;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void Reiniciar() => volver = false;
+
+        public static bool VolverAlBarco()
+        {
+            if (!volver) return false;
+            UnityEngine.SceneManagement.SceneManager.LoadSceneAsync("barco_main");
+            return true;
+        }
         private GUIStyle texto;
 
         private void Awake()
         {
             cuerpo = GetComponent<CharacterController>();
             inclinacion = Mathf.DeltaAngle(0, vista.transform.localEulerAngles.x);
+            if (volver)
+            {
+                volver = false;
+                cuerpo.enabled = false;
+                transform.SetPositionAndRotation(posicion, giro);
+                cuerpo.enabled = true;
+                inclinacion = angulo;
+                vista.transform.localRotation = Quaternion.Euler(angulo, 0, 0);
+            }
+            cofre = gameObject.AddComponent<CofreCartas>();
         }
 
         private void OnEnable() => Capturar(true);
@@ -34,12 +61,7 @@ namespace Barco
 
         private void Update()
         {
-            if (abierta != null)
-            {
-                if (Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.Escape))
-                    abierta = null;
-                return;
-            }
+            if (cambiando || cofre.Abierto || cofre.FrameCierre == Time.frameCount) return;
 
             if (Input.GetKeyDown(KeyCode.Escape))
             {
@@ -66,8 +88,19 @@ namespace Barco
             objetivo = BuscarEstacion();
             if (objetivo != null && Input.GetKeyDown(KeyCode.E))
             {
-                abierta = objetivo;
-                abierta.Interactuar();
+                objetivo.Interactuar();
+                Capturar(false);
+                if (objetivo.Accion == BarcoEstacion.Tipo.Cofre)
+                {
+                    cofre.Abrir(objetivo.Tapa, () => Capturar(true));
+                    return;
+                }
+                var loader = ProjectContext.Instance.Container.Resolve<SceneLoader>();
+                posicion = transform.position;
+                giro = transform.rotation;
+                angulo = inclinacion;
+                volver = cambiando = true;
+                loader.LoadDeckBuilding();
             }
         }
 
@@ -88,11 +121,7 @@ namespace Barco
             texto.fontSize = Mathf.Clamp(Screen.height / 44, 14, 24);
             texto.normal.textColor = Color.white;
             float x = Screen.width / 2f, y = Screen.height / 2f;
-            if (abierta != null)
-            {
-                Cartel(y, abierta.Titulo + "\nEn preparación   ·   E para cerrar", 3);
-                return;
-            }
+            if (cambiando || cofre.Abierto) return;
             if (Cursor.lockState != CursorLockMode.Locked)
             {
                 Cartel(y, "Clic para volver al barco", 2);

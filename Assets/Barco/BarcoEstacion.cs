@@ -5,6 +5,11 @@ namespace Barco
 {
     public sealed class BarcoEstacion : MonoBehaviour
     {
+        public enum Tipo { Mesa, Cofre }
+        [SerializeField] private Tipo tipo;
+        [SerializeField] private Transform tapa;
+        public Tipo Accion => tipo;
+        public Transform Tapa => tapa;
         [SerializeField] private string titulo;
         [SerializeField] private UnityEvent alInteractuar = new UnityEvent();
 
