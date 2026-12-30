@@ -93,7 +93,7 @@ namespace BG_Games.Card_Game_Core.UI.InGame.MatchEnd
 
         protected virtual void ToMenu()
         {
-            SceneLoader.LoadMainMenu();
+            if (!Barco.BarcoJugador.VolverAlBarco()) SceneLoader.LoadMainMenu();
         }
 
         protected virtual void Open()

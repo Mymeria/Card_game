@@ -163,6 +163,15 @@ namespace Barco
             Fondo(new Rect(0,0,Screen.width,Screen.height), new Color(.02f,.06f,.09f,mensaje == null ? .94f : .45f));
             var anterior = GUI.matrix;
             GUI.matrix = Matrix4x4.TRS(new Vector3(Screen.width/2f, Screen.height/2f,0), Quaternion.identity, Vector3.one * escala);
+            if (visibles > 0)
+            {
+                float tiempo = Time.unscaledTime - giro - .25f;
+                if (tiempo > 0)
+                {
+                    var sacudida = FoilCartas.Sacudida(tiempo, 4f * (int)premios[visibles-1].Rarity);
+                    GUI.matrix *= Matrix4x4.Translate(sacudida);
+                }
+            }
             Color oro = Bordes[3];
             Rotulo(new Rect(-580,-306,1160,64), "COFRE DEL CAPITÁN", 36, oro);
             if (mensaje == null)
@@ -191,6 +200,8 @@ namespace Barco
                         GUI.DrawTextureWithTexCoords(new Rect(x-88,-164,176,124), sprite.texture,
                             Rect.MinMaxRect(uv.x,uv.y,uv.z,uv.w));
                     }
+                    if (carta.Rarity != CardRarity.Common)
+                        FoilCartas.DibujarEnCofre(new Rect(x-ancho/2,-180,ancho,320), carta.Rarity);
                     Rotulo(new Rect(x-96,-38,192,58), carta.NombreVisible, 19, Color.white);
                     Rotulo(new Rect(x-94,20,188,78), carta.DescripcionVisible, 15, Color.white);
                     Rotulo(new Rect(x-94,98,188,32), Rarezas[(int)carta.Rarity]+" · "+carta.Cost+" maná", 16, borde);

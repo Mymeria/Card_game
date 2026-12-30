@@ -36,6 +36,7 @@ namespace BG_Games.Card_Game_Core.Cards.Controllers
 
         private InputLockSystem _inputLockSystem;
         private PlayerId _owner;
+        internal bool IsLocalPlayer => _owner == PlayerId.Player1;
 
         private bool _actionsLocked = false;
         private bool _isInputReadingLocked;

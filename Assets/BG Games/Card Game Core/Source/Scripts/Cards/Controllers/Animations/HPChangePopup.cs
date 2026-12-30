@@ -17,6 +17,17 @@ namespace BG_Games.Card_Game_Core.Cards.Controllers.Animations
         {
             if (this == null) return;
             
+            if (delta < 0)
+            {
+                // El icono verde con cruz se reserva para curaciones.
+                var icon = GetComponentInChildren<UnityEngine.UI.Image>();
+                if (icon) icon.enabled = false;
+                _value.rectTransform.anchoredPosition = Vector2.up * .48f;
+                _value.color = new Color(1,.86f,.5f);
+                _value.outlineColor = new Color32(90,5,0,255);
+                _value.outlineWidth = .32f;
+                if (Camera.main) transform.rotation = Camera.main.transform.rotation;
+            }
             float defaultScale = 1f;
             _value.text = delta > 0 ? $"+{delta}" : $"{delta}";
 

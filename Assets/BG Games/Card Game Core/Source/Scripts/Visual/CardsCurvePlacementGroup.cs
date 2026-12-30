@@ -26,8 +26,10 @@ namespace BG_Games.Card_Game_Core.Visual
             foreach (Card card in Content)
             {
 
+                card.LowerHandView();
                 card.Position = cardPosition;
                 card.transform.rotation = Quaternion.Euler(new Vector3(0,0, FindCardRotation(cardPosition)));
+                card.RaiseHandView();
                 cardPosition = FindPointOnCircle(cardPosition, Offset + CardWidth, true);
 
                 if (ZInOrder)

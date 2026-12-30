@@ -61,6 +61,7 @@ namespace BG_Games.Card_Game_Core.Player
             card.OnEndPlacing += CardPlaceEnd;
             card.CanPlay += CanPlay;
             _placementGroup.AddCard(card);
+            card.RevealDraw();
 
             card.OnMouseEnter += ShowDetails;
             card.OnMouseExit += HideDetails;
@@ -89,6 +90,7 @@ namespace BG_Games.Card_Game_Core.Player
 
         public void RemoveCard(Card card)
         {
+            card.LowerHandView();
             card.OnMouseEnter -= ShowDetails;
             card.OnMouseExit -= HideDetails;
 

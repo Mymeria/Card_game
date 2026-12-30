@@ -72,7 +72,7 @@ namespace BG_Games.Card_Game_Core.Systems
 
         private void TryTakeAim(Vector3 pointerScreenPosition)
         {
-            Vector3 worldPosition = Camera.main.ScreenToWorldPoint(pointerScreenPosition);
+            Vector3 worldPosition = Barco.VistaDuelo.Proyectar(Camera.main, pointerScreenPosition);
 
             if (Requester.TryFindTarget(worldPosition))
             {

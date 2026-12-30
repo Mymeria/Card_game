@@ -5,7 +5,7 @@ namespace Barco
 {
     public sealed class BarcoEstacion : MonoBehaviour
     {
-        public enum Tipo { Mesa, Cofre }
+        public enum Tipo { Mesa, Cofre, Partida }
         [SerializeField] private Tipo tipo;
         [SerializeField] private Transform tapa;
         public Tipo Accion => tipo;

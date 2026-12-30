@@ -89,7 +89,7 @@ namespace BG_Games.Card_Game_Core.Player
 
         private bool RaycastMousePos(out ISupportInputReading inputReader)
         {
-            Vector2 rayOrigin = _camera.ScreenToWorldPoint(UnityEngine.Input.mousePosition);
+            Vector2 rayOrigin = Barco.VistaDuelo.Proyectar(_camera, UnityEngine.Input.mousePosition);
             Vector2 rayDirection = Vector2.zero;
 
             RaycastHit2D hit = Physics2D.Raycast(rayOrigin, rayDirection,Mathf.Infinity,_inputReadersLayers);

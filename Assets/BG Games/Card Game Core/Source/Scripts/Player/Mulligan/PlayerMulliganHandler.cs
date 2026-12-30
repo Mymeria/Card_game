@@ -47,6 +47,7 @@ namespace BG_Games.Card_Game_Core.Player.Mulligan
         public override void AddCard(Card card) 
         {            
             _placementGroup.AddCard(card);
+            card.RevealDraw();
             if (_activated)
             {
                 SubscribeCard(card);
@@ -138,7 +139,7 @@ namespace BG_Games.Card_Game_Core.Player.Mulligan
 
         private void WasteCard(Card card)
         {
-            Transform crossOut = Instantiate(_crossOutPrefab).transform;
+            Transform crossOut = Instantiate(_crossOutPrefab, transform, true).transform;
             crossOut.position = card.transform.position;
 
             _wastedCards.Add(card);

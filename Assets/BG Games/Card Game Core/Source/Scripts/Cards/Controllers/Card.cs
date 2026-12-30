@@ -119,6 +119,8 @@ namespace BG_Games.Card_Game_Core.Cards.Controllers
             {
                 if (AskCanBePlayed())
                 {
+                    LowerHandView();
+                    if (Barco.BarcoJugador.PartidaDesdeBarco) HideDetailed();
                     InvokeOnBeginPlacing();
                     transform.rotation = Quaternion.identity;
                     IsPlacing = true;
@@ -147,7 +149,7 @@ namespace BG_Games.Card_Game_Core.Cards.Controllers
             {
                 IsPlacing = false;
 
-                Vector3 worldMousePos = Camera.main.ScreenToWorldPoint(mousePosition);
+                Vector3 worldMousePos = Barco.VistaDuelo.Proyectar(Camera.main, mousePosition);
                 worldMousePos.z = transform.position.z;
 
                 InvokeOnEndPlacing(worldMousePos);
@@ -181,7 +183,7 @@ namespace BG_Games.Card_Game_Core.Cards.Controllers
 
         protected virtual void PlacingCard(Vector3 mousePosition)
         {
-            Vector3 worldMousePos = Camera.main.ScreenToWorldPoint(mousePosition);
+            Vector3 worldMousePos = Barco.VistaDuelo.Proyectar(Camera.main, mousePosition, transform.position.z);
             worldMousePos.z = transform.position.z;
 
             if (DragAnimations != null)
@@ -222,14 +224,50 @@ namespace BG_Games.Card_Game_Core.Cards.Controllers
 
         }
 
+        private bool _raised;
+        private bool _revealed;
+
+        internal void RevealDraw()
+        {
+            if (_revealed || Owner != PlayerId.Player1) return;
+            _revealed = true;
+            if (Info.Rarity != CardRarity.Common && Barco.BarcoJugador.PartidaDesdeBarco)
+                Camera.main.GetComponent<Barco.VistaDuelo>()?.Vibrar((int)Info.Rarity);
+        }
+
+        // Sólo movemos el lienzo sobre el mismo rayo. El collider conserva su lugar en XY.
+        internal void RaiseHandView()
+        {
+            if (!Barco.BarcoJugador.PartidaDesdeBarco || Owner != PlayerId.Player1 ||
+                IsPlacing || IsDetailed || _raised) return;
+            var eye = Camera.main.transform;
+            InfoHolder.TransformView(Vector3.Lerp(Position, eye.position, .14f),
+                eye.rotation * transform.rotation, Vector3.one);
+            _raised = true;
+        }
+
+        internal void LowerHandView()
+        {
+            if (!_raised) return;
+            InfoHolder.ReturnView();
+            _raised = false;
+        }
+
         public void ShowDetailed(float targetY, Vector3 deltaScale)
         {
             if (!IsDetailed)
             {
+                LowerHandView();
                 SetToTopLayer();
                 
                 Vector3 targetPosition = new Vector3(transform.position.x, targetY, transform.position.z);
                 Quaternion targetRotation = Quaternion.identity;
+                if (Barco.BarcoJugador.PartidaDesdeBarco)
+                {
+                    var eye = Camera.main.transform;
+                    targetPosition = Vector3.Lerp(targetPosition, eye.position, .16f);
+                    targetRotation = eye.rotation;
+                }
 
                 InfoHolder.TransformView(targetPosition, targetRotation, deltaScale);
                 
@@ -251,7 +289,8 @@ namespace BG_Games.Card_Game_Core.Cards.Controllers
 
         public void SetToTopLayer()
         {
-            transform.position = new Vector3(transform.position.x, transform.position.y, _zPosOnTop);
+            transform.position = new Vector3(transform.position.x, transform.position.y,
+                Barco.BarcoJugador.PartidaDesdeBarco ? -.1f : _zPosOnTop);
 
             InfoHolder.SetLayer(_topSortingLayer);
         }

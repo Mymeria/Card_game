@@ -23,7 +23,7 @@ namespace BG_Games.Card_Game_Core.Visual
 
         public override void AnimateAim(Vector3 pointerScreenPosition)
         {
-            Vector3 worldPosition = Camera.main.ScreenToWorldPoint(pointerScreenPosition);
+            Vector3 worldPosition = Barco.VistaDuelo.Proyectar(Camera.main, pointerScreenPosition, _sight.position.z);
 
             worldPosition.z = _sight.position.z;
             _sight.transform.position = worldPosition;

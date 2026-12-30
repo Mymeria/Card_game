@@ -32,6 +32,7 @@ namespace BG_Games.Card_Game_Core.UI.CardInfoHolders
         [SerializeField] private TMP_Text _costField;
         [SerializeField] private TMP_Text _descriptionField;
 
+        private RawImage _foil;
         private Vector3 _savedPosition;
         private Quaternion _savedRotation;
         private Vector3 _savedScale;
@@ -57,6 +58,7 @@ namespace BG_Games.Card_Game_Core.UI.CardInfoHolders
         public virtual void InitInfo(CardInfo info)
         {
             Info = info;
+            if (_container) _foil = Barco.FoilCartas.Configurar(_foil, _cardTemplate, info.Rarity);
 
             if (_costField != null)
                 _costField.text = Info.Cost.ToString();
@@ -87,6 +89,7 @@ namespace BG_Games.Card_Game_Core.UI.CardInfoHolders
         
         public void SetMode(CardViewMode mode)
         {
+            if (_foil) _foil.enabled = mode == CardViewMode.Front && Info.Rarity != CardRarity.Common;
             if (mode == CardViewMode.Front)
             {
                 if (_cardTemplate != null)

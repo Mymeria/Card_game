@@ -61,6 +61,7 @@ namespace BG_Games.Card_Game_Core.UI.InGame
             var data = SaveService.MatchDataHandler.LoadMatchData();
             data.AddStat(StatType.Losses, 1);
             SaveService.MatchDataHandler.SaveMatchData(data);
+            if (Barco.BarcoJugador.VolverAlBarco()) return;
             
 #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;
