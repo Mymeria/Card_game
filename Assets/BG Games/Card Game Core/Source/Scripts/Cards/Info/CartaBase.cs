@@ -10,7 +10,22 @@ namespace BG_Games.Card_Game_Core.Cards.Info
         [SerializeField] private bool tieneAnimacion;
         [SerializeField] private Animator referenciaAnimacion;
         public override string NombreVisible => string.IsNullOrWhiteSpace(nombre) ? name : nombre;
-        public override string DescripcionVisible => descripcion;
+        public override string DescripcionVisible
+        {
+            get
+            {
+                var texto = descripcion ?? string.Empty;
+                return this switch
+                {
+                    CartaAtaque a => texto.Replace("{daño}", a.DanoAtaque.ToString()),
+                    CartaManaNormal m => texto.Replace("{mana}", m.ManaGenerado.ToString()),
+                    CartaManaArriesgado r => texto.Replace("{dado}", r.Dado.ToString())
+                        .Replace("{min}", r.ManaMinimo.ToString()).Replace("{max}", r.ManaMaximo.ToString())
+                        .Replace("{bonus}", r.ModificadorDado.ToString("+0;-0;0")),
+                    _ => texto
+                };
+            }
+        }
         public int CosteMana => Cost;
         public Sprite Arte => Image;
         public bool TieneAnimacion => tieneAnimacion;

@@ -38,7 +38,7 @@ namespace BG_Games.Card_Game_Core.UI.CardInfoHolders
 
             PurchasedCardInfoPanel panel =
                 _instantiator.InstantiatePrefabForComponent<PurchasedCardInfoPanel>(_panelPrefab.gameObject,
-                    _panelContainer);
+                    Vista ? Vista.transform.parent : _panelContainer);
             panel.InitInfo(deckCardInfo);
         }
     }

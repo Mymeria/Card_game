@@ -6,6 +6,47 @@ using UnityEngine;
 [CustomEditor(typeof(CartaBase), true)]
 public sealed class EditorPirata : Editor
 {
+    private Texture2D imagen;
+
+    private void LimpiarVista()
+    {
+        if (imagen) DestroyImmediate(imagen);
+    }
+
+    private void OnDisable() => LimpiarVista();
+    private void OnProjectChange() => LimpiarVista();
+    public override bool HasPreviewGUI() => !Application.isPlaying;
+
+    public override void OnPreviewGUI(Rect area, GUIStyle fondo)
+    {
+        if (Event.current.type != EventType.Repaint) return;
+        if (!imagen)
+        {
+            var render = new PreviewRenderUtility();
+            try
+            {
+                render.BeginStaticPreview(new Rect(0,0,300,456));
+                var raiz = new GameObject("Vista previa",typeof(RectTransform),typeof(Canvas));
+                render.AddSingleGO(raiz);
+                var cam = render.camera;
+                cam.orthographic = true;
+                cam.orthographicSize = 228;
+                cam.transform.position = Vector3.back*10;
+                var lienzo = raiz.GetComponent<Canvas>();
+                lienzo.renderMode = RenderMode.WorldSpace;
+                lienzo.worldCamera = cam;
+                var rect = (RectTransform)raiz.transform;
+                rect.sizeDelta = new Vector2(300,456);
+                Barco.VistaCarta.Crear(rect,(CartaBase)target);
+                Canvas.ForceUpdateCanvases();
+                render.Render(true);
+                imagen = render.EndStaticPreview();
+            }
+            finally { render.Cleanup(); }
+        }
+        if (imagen) GUI.DrawTexture(area,imagen,ScaleMode.ScaleToFit);
+    }
+
     private SerializedProperty Campo(string nombre) =>
         serializedObject.FindProperty($"<{nombre}>k__BackingField");
 
@@ -19,6 +60,9 @@ public sealed class EditorPirata : Editor
         EditorGUILayout.LabelField("Carta pirata", EditorStyles.boldLabel);
         EditorGUILayout.PropertyField(serializedObject.FindProperty("nombre"));
         EditorGUILayout.PropertyField(serializedObject.FindProperty("descripcion"), new GUIContent("Descripción"));
+        string claves = carta is CartaAtaque ? "{daño}" : carta is CartaManaNormal
+            ? "{mana}" : "{dado}, {min}, {max}, {bonus}";
+        EditorGUILayout.HelpBox("Valores automáticos en la descripción: " + claves, MessageType.None);
         Mostrar("Image", "Arte");
         Mostrar("Cost", "Coste de maná");
         Campo("Cost").intValue = Mathf.Max(0, Campo("Cost").intValue);
@@ -50,7 +94,10 @@ public sealed class EditorPirata : Editor
         Campo("Race").intValue = (int)CardRace.Neutral;
         string guid = AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(carta));
         Campo("Id").stringValue = guid;
-        serializedObject.ApplyModifiedProperties();
+        if (serializedObject.ApplyModifiedProperties()) LimpiarVista();
+        EditorGUILayout.LabelField("Texto final", carta.DescripcionVisible, EditorStyles.wordWrappedLabel);
+        if (GUILayout.Button("Editar plantilla y marcos"))
+            AssetDatabase.OpenAsset(Resources.Load<GameObject>("CartaModular"));
 
         var settings = AddressableAssetSettingsDefaultObject.Settings;
         var grupo = settings?.FindGroup("Neutral Cards");

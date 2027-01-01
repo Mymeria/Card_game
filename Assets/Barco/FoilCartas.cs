@@ -60,17 +60,6 @@ namespace Barco
             return brillo;
         }
 
-        public static void DibujarEnCofre(Rect carta, CardRarity rareza)
-        {
-            Vector2 origen = GUI.matrix.MultiplyPoint3x4(carta.min);
-            Vector2 fin = GUI.matrix.MultiplyPoint3x4(carta.max);
-            var matriz = GUI.matrix;
-            GUI.matrix = Matrix4x4.identity;
-            Graphics.DrawTexture(Rect.MinMaxRect(origen.x, origen.y, fin.x, fin.y),
-                Texture2D.whiteTexture, Obtener(rareza));
-            GUI.matrix = matriz;
-        }
-
         public static Vector2 Sacudida(float segundos, float fuerza)
         {
             float t = Mathf.Clamp01(segundos / .32f);

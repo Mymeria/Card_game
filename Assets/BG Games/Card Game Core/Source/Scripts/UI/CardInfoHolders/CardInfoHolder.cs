@@ -32,7 +32,7 @@ namespace BG_Games.Card_Game_Core.UI.CardInfoHolders
         [SerializeField] private TMP_Text _costField;
         [SerializeField] private TMP_Text _descriptionField;
 
-        private RawImage _foil;
+        protected Barco.VistaCarta Vista { get; private set; }
         private Vector3 _savedPosition;
         private Quaternion _savedRotation;
         private Vector3 _savedScale;
@@ -58,7 +58,15 @@ namespace BG_Games.Card_Game_Core.UI.CardInfoHolders
         public virtual void InitInfo(CardInfo info)
         {
             Info = info;
-            if (_container) _foil = Barco.FoilCartas.Configurar(_foil, _cardTemplate, info.Rarity);
+            // Los retratos de héroe y las filas compactas conservan su interfaz.
+            if (_container && _cardTemplate && info is not HeroCardInfo)
+            {
+                _container.gameObject.SetActive(false);
+                _cardTemplate.color = Color.clear; // Conserva el receptor de clics y arrastre.
+                if (Vista) Vista.Asignar(info);
+                else Vista = Barco.VistaCarta.Crear(_cardTemplate.rectTransform, info);
+                return;
+            }
 
             if (_costField != null)
                 _costField.text = Info.Cost.ToString();
@@ -80,7 +88,8 @@ namespace BG_Games.Card_Game_Core.UI.CardInfoHolders
 
         public void SetCost(int cost)
         {
-            _costField.text = cost.ToString();
+            if (Vista) Vista.coste.text = cost.ToString();
+            else _costField.text = cost.ToString();
         }
         public void SetLayer(string layerName)
         {
@@ -89,7 +98,11 @@ namespace BG_Games.Card_Game_Core.UI.CardInfoHolders
         
         public void SetMode(CardViewMode mode)
         {
-            if (_foil) _foil.enabled = mode == CardViewMode.Front && Info.Rarity != CardRarity.Common;
+            if (Vista)
+            {
+                Vista.Mostrar(mode == CardViewMode.Front);
+                return;
+            }
             if (mode == CardViewMode.Front)
             {
                 if (_cardTemplate != null)
@@ -142,6 +155,7 @@ namespace BG_Games.Card_Game_Core.UI.CardInfoHolders
 
         public void SetLocalizedText()
         {
+            if (Vista) { Vista.ActualizarTexto(Info); return; }
             if (_nameField != null)
                 _nameField.text = Info.NombreVisible;
 

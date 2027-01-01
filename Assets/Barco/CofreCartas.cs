@@ -24,15 +24,9 @@ namespace Barco
         private Quaternion rotacion;
         private Action alCerrar;
         private int visibles;
-        private float inicio, giro;
+        private float inicio;
         private string mensaje;
         private GUIStyle texto;
-        private static readonly string[] Rarezas = { "Común", "Rara", "Épica", "Legendaria" };
-        private static readonly Color[] Bordes =
-        {
-            new(.78f,.76f,.65f), new(.35f,.78f,1), new(.84f,.51f,1), new(1,.74f,.22f)
-        };
-
         public void Abrir(Transform cubierta, Action cerrar)
         {
             if (Abierto) return;
@@ -44,6 +38,7 @@ namespace Barco
                 origen = tapa.localPosition;
                 rotacion = tapa.localRotation;
             }
+            PrepararVista();
             premios.Clear();
             nuevas.Clear();
             visibles = 0;
@@ -106,112 +101,185 @@ namespace Barco
             premios.Sort((a,b) => a.Rarity.CompareTo(b.Rarity));
         }
 
+        private sealed class Premio
+        {
+            public RectTransform raiz;
+            public GameObject dorso, frente;
+            public float giro = -1;
+            public bool revelado;
+        }
+
+        private readonly List<Premio> cartas = new();
+        private Camera camara;
+        private Transform mano;
+        private Vector3 ojos, destino, salida;
+        private Quaternion mirada, enfoque;
+        private float fov, llegada, vibracion, fuerza;
+        private bool cerrando;
+        private const float Distancia = 1.18f;
+
+        private void PrepararVista()
+        {
+            camara = Camera.main;
+            ojos = camara.transform.position;
+            mirada = camara.transform.rotation;
+            fov = camara.fieldOfView;
+            var cofre = tapa.parent;
+            salida = cofre.TransformPoint(0,.54f,0);
+            destino = salida + cofre.rotation * new Vector3(0,1.13f,-1.62f);
+            enfoque = cofre.rotation * Quaternion.Euler(26,0,0);
+            cerrando = false;
+            fuerza = 0;
+        }
+
+        private void Mover(float t, float apertura)
+        {
+            float avance = Mathf.SmoothStep(0,1,t);
+            Vector3 punto = Vector3.Lerp(ojos,destino,avance) + Vector3.up * (.37f*Mathf.Sin(avance*Mathf.PI));
+            Vector3 temblor = FoilCartas.Sacudida(Time.unscaledTime-vibracion,fuerza);
+            camara.transform.SetPositionAndRotation(punto + enfoque*temblor, Quaternion.Slerp(mirada,enfoque,avance));
+            camara.fieldOfView = Mathf.Lerp(fov,49, avance);
+            var q = Quaternion.Euler(92*Mathf.SmoothStep(0,1,apertura),0,0);
+            var bisagra = Vector3.forward*.52f;
+            tapa.localPosition = origen + bisagra - q*bisagra;
+            tapa.localRotation = q*rotacion;
+        }
+
+        private void PrepararMano()
+        {
+            llegada = Time.unscaledTime;
+            mano = new GameObject("Anclaje mano del cofre").transform;
+            var modelo = tapa.GetComponentInParent<BarcoEstacion>().ManoCofre;
+            if (modelo) Instantiate(modelo,mano,false);
+            else
+            {
+                // Palma y dedos provisionales. El prefab del inspector sustituye todo el conjunto.
+                var madera = tapa.GetComponent<Renderer>().sharedMaterial;
+                void Pieza(string nombre,Vector3 centro,Vector3 tam)
+                {
+                    var pieza = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                    pieza.name = nombre;
+                    pieza.transform.SetParent(mano,false);
+                    pieza.transform.localPosition = centro;
+                    pieza.transform.localScale = tam;
+                    pieza.GetComponent<Collider>().enabled = false;
+                    pieza.GetComponent<Renderer>().sharedMaterial = madera;
+                }
+                Pieza("Palma",Vector3.zero,new Vector3(.23f,.12f,.085f));
+                Pieza("Muñeca",new Vector3(0,-.18f,-.035f),new Vector3(.15f,.29f,.12f));
+                for (int i=0;i<4;i++)
+                    Pieza("Dedo",new Vector3((i-1.5f)*.052f,.072f,-.035f),new Vector3(.046f,.092f,.065f));
+            }
+            foreach (var carta in premios) cartas.Add(CrearCarta(carta));
+        }
+
         private void Update()
         {
-            if (!Abierto) return;
-            if (Input.GetKeyDown(KeyCode.Escape)) { Cerrar(); return; }
-            if (tapa)
+            if (!Abierto || cerrando) return;
+            float tiempo = Time.unscaledTime-inicio;
+            Mover(tiempo/.76f,(tiempo-.38f)/.62f);
+            if (Input.GetKeyDown(KeyCode.Escape) || (visibles == premios.Count && visibles>0 &&
+                Input.GetKeyDown(KeyCode.E)))
             {
-                var q = Quaternion.Euler(85 * Mathf.SmoothStep(0, 1, (Time.unscaledTime - inicio) / .65f), 0, 0);
-                var bisagra = Vector3.forward * .52f;
-                tapa.localPosition = origen + bisagra - q * bisagra;
-                tapa.localRotation = q * rotacion;
+                StopAllCoroutines();
+                StartCoroutine(Cerrar());
+                return;
             }
-            if (mensaje != null || (visibles > 0 && Time.unscaledTime - giro < .32f)) return;
-            if (Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.Space) || Input.GetMouseButtonDown(0))
+            if (mensaje != null || tiempo < 1) return;
+            if (!mano) PrepararMano();
+            float edad = Time.unscaledTime-llegada;
+            float alto = 2*Distancia*Mathf.Tan(49*Mathf.Deg2Rad*.5f);
+            float ancho = Mathf.Min(alto*.31f, alto*camara.aspect*.178f);
+            var centro = destino + enfoque*new Vector3(0,.035f,Distancia);
+            float subida = Mathf.SmoothStep(0,1,edad/.66f);
+            mano.SetPositionAndRotation(Vector3.Lerp(salida-Vector3.up*.26f,
+                centro+enfoque*new Vector3(0,-ancho*.79f-.117f,-.035f),subida),enfoque);
+            bool clic = edad > 1.05f && Input.GetMouseButtonDown(0);
+            for (int i=0;i<cartas.Count;i++)
             {
-                if (visibles == premios.Count) { Cerrar(); return; }
-                visibles++;
-                giro = Time.unscaledTime;
+                var c = cartas[i];
+                float t = Mathf.SmoothStep(0,1,(edad-.067f*i)/.74f);
+                float x = i-(cartas.Count-1)*.5f;
+                Vector3 final = centro+enfoque*new Vector3(x*ancho*1.09f,-.012f*x*x,.011f*x*x);
+                Vector3 pos = Vector3.Lerp(salida+Vector3.up*(i*.005f),final,t)
+                    + Vector3.up*(.24f*Mathf.Sin(t*Mathf.PI));
+                if (clic && c.giro < 0 && RectTransformUtility.RectangleContainsScreenPoint(c.raiz,Input.mousePosition,camara))
+                {
+                    c.giro = Time.unscaledTime;
+                    clic = false;
+                }
+                float vuelta = c.giro<0 ? 0 : Mathf.SmoothStep(0,1,(Time.unscaledTime-c.giro)/.52f);
+                if (vuelta>=.5f && !c.revelado)
+                {
+                    c.revelado = true;
+                    c.dorso.SetActive(false);
+                    c.frente.SetActive(true);
+                    visibles++;
+                    int nivel = (int)premios[i].Rarity;
+                    if (nivel>0)
+                    {
+                        fuerza = nivel*.005f;
+                        vibracion = Time.unscaledTime;
+                    }
+                }
+                var rot = Quaternion.Slerp(tapa.parent.rotation*Quaternion.Euler(90,0,0),enfoque,t);
+                c.raiz.SetPositionAndRotation(pos - enfoque*Vector3.forward*(.105f*Mathf.Sin(vuelta*Mathf.PI)),
+                    rot*Quaternion.Euler(0,0,-x*2*t)*Quaternion.Euler(0,180*vuelta,0));
+                c.raiz.localScale = Vector3.one*(ancho/300f)*Mathf.Lerp(.55f,1,t);
             }
         }
 
-        private void Cerrar()
+        private IEnumerator Cerrar()
         {
-            StopAllCoroutines();
-            if (tapa) tapa.SetLocalPositionAndRotation(origen, rotacion);
+            cerrando = true;
+            fuerza = 0;
+            if (mano) Destroy(mano.gameObject);
+            foreach (var carta in cartas) Destroy(carta.raiz.gameObject);
+            cartas.Clear();
+            float tiempo = Time.unscaledTime-inicio;
+            for(float t=0;t<1;t+=Time.unscaledDeltaTime/.64f)
+            {
+                Mover(Mathf.Clamp01(tiempo/.76f)*(1-t),Mathf.Clamp01((tiempo-.38f)/.62f)*(1-t));
+                yield return null;
+            }
+            Mover(0,0);
+            tapa.SetLocalPositionAndRotation(origen,rotacion);
             if (carga.IsValid()) Addressables.Release(carga);
-            Abierto = false;
             FrameCierre = Time.frameCount;
+            Abierto = false;
             alCerrar?.Invoke();
         }
 
         private void OnDestroy()
         {
+            if (mano) Destroy(mano.gameObject);
+            foreach (var carta in cartas) if (carta.raiz) Destroy(carta.raiz.gameObject);
             if (carga.IsValid()) Addressables.Release(carga);
         }
 
-        private static void Fondo(Rect r, Color color)
+        private Premio CrearCarta(CartaBase carta)
         {
-            GUI.color = color;
-            GUI.DrawTexture(r, Texture2D.whiteTexture);
-            GUI.color = Color.white;
-        }
-
-        private void Rotulo(Rect r, string valor, int tam, Color color)
-        {
-            texto.fontSize = tam;
-            texto.normal.textColor = color;
-            GUI.Label(r, valor, texto);
+            var raiz = new GameObject("Carta del cofre", typeof(RectTransform), typeof(Canvas))
+                .GetComponent<RectTransform>();
+            var canvas = raiz.GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.WorldSpace;
+            canvas.worldCamera = camara;
+            raiz.sizeDelta = new Vector2(300,456);
+            var vista = VistaCarta.Crear(raiz,carta,nuevas.Contains(carta.Id));
+            vista.frente.transform.localRotation = Quaternion.Euler(0,180,0);
+            vista.Mostrar(false);
+            return new Premio { raiz=raiz, dorso=vista.dorso.gameObject, frente=vista.frente.gameObject };
         }
 
         private void OnGUI()
         {
-            if (!Abierto || Event.current.type != EventType.Repaint) return;
-            texto ??= new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, wordWrap = true };
-            float escala = Mathf.Min(Screen.width / 1200f, Screen.height / 700f);
-            Fondo(new Rect(0,0,Screen.width,Screen.height), new Color(.02f,.06f,.09f,mensaje == null ? .94f : .45f));
-            var anterior = GUI.matrix;
-            GUI.matrix = Matrix4x4.TRS(new Vector3(Screen.width/2f, Screen.height/2f,0), Quaternion.identity, Vector3.one * escala);
-            if (visibles > 0)
-            {
-                float tiempo = Time.unscaledTime - giro - .25f;
-                if (tiempo > 0)
-                {
-                    var sacudida = FoilCartas.Sacudida(tiempo, 4f * (int)premios[visibles-1].Rarity);
-                    GUI.matrix *= Matrix4x4.Translate(sacudida);
-                }
-            }
-            Color oro = Bordes[3];
-            Rotulo(new Rect(-580,-306,1160,64), "COFRE DEL CAPITÁN", 36, oro);
-            if (mensaje == null)
-            {
-                for (int i = 0; i < premios.Count; i++)
-                {
-                    float x = (i - (premios.Count-1)*.5f)*226;
-                    float progreso = i == visibles-1 ? Mathf.Clamp01((Time.unscaledTime-giro)/.32f) : 1;
-                    float ancho = 208 * Mathf.Abs(Mathf.Cos(progreso * Mathf.PI));
-                    var carta = premios[i];
-                    bool frente = i < visibles && progreso >= .5f;
-                    Color borde = frente ? Bordes[(int)carta.Rarity] : oro;
-                    Fondo(new Rect(x-ancho/2,-180,ancho,320), borde);
-                    if (ancho < 10) continue;
-                    Fondo(new Rect(x-ancho/2+4,-176,ancho-8,312), new Color(.045f,.16f,.19f));
-                    if (ancho < 190) continue;
-                    if (!frente)
-                    {
-                        Rotulo(new Rect(x-90,-90,180,130), "?", 72, oro);
-                        continue;
-                    }
-                    if (carta.Arte)
-                    {
-                        var sprite = carta.Arte;
-                        var uv = UnityEngine.Sprites.DataUtility.GetOuterUV(sprite);
-                        GUI.DrawTextureWithTexCoords(new Rect(x-88,-164,176,124), sprite.texture,
-                            Rect.MinMaxRect(uv.x,uv.y,uv.z,uv.w));
-                    }
-                    if (carta.Rarity != CardRarity.Common)
-                        FoilCartas.DibujarEnCofre(new Rect(x-ancho/2,-180,ancho,320), carta.Rarity);
-                    Rotulo(new Rect(x-96,-38,192,58), carta.NombreVisible, 19, Color.white);
-                    Rotulo(new Rect(x-94,20,188,78), carta.DescripcionVisible, 15, Color.white);
-                    Rotulo(new Rect(x-94,98,188,32), Rarezas[(int)carta.Rarity]+" · "+carta.Cost+" maná", 16, borde);
-                    Rotulo(new Rect(x-98,148,196,36), nuevas.Contains(carta.Id) ? "NUEVA" : "Ya disponible", 17, borde);
-                }
-            }
+            if (!Abierto || cerrando) return;
+            texto ??= new GUIStyle(GUI.skin.box) { alignment=TextAnchor.MiddleCenter, wordWrap=true };
+            texto.fontSize = Mathf.Clamp(Screen.height/42,14,24);
             string accion = visibles == premios.Count ? $"Colección actualizada · {nuevas.Count} nuevas   |   E para volver"
-                : $"E o clic para revelar   ·   {visibles} / {premios.Count}     |     Esc para salir";
-            Rotulo(new Rect(-580,225,1160,76), mensaje ?? accion, 23, Color.white);
-            GUI.matrix = anterior;
+                : $"Clic en una carta para revelarla   ·   {visibles} / {premios.Count}   |   Esc para salir";
+            float w = Mathf.Min(Screen.width-12,760);
+            GUI.Box(new Rect((Screen.width-w)/2,Screen.height-66,w,54),mensaje ?? accion,texto);
         }
     }
 }

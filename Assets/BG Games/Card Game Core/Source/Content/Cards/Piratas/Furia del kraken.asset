@@ -16,7 +16,7 @@ MonoBehaviour:
   <Hero>k__BackingField: {fileID: 0}
   <GoldPrice>k__BackingField: 6
   nombre: Furia del kraken
-  descripcion: Inflige 9 de daño al héroe rival.
+  descripcion: Inflige {daño} de daño al héroe rival.
   tieneAnimacion: 0
   referenciaAnimacion: {fileID: 0}
   <DanoAtaque>k__BackingField: 9

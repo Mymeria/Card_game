@@ -13,6 +13,7 @@ namespace BG_Games.Card_Game_Core.UI.CardInfoHolders
         public override void InitInfo(CardInfo info)
         {
             base.InitInfo(info);
+            if (Vista) return;
 
             if (info is UnitCardInfo)
             {
@@ -37,12 +38,14 @@ namespace BG_Games.Card_Game_Core.UI.CardInfoHolders
 
         public void ChangeHP(int value)
         {
-            _HPField.text = value.ToString();
+            if (Vista) Vista.vida.text = value.ToString();
+            else _HPField.text = value.ToString();
         }
 
         public void ChangeDP(int value)
         {
-            _DPField.text = value.ToString();
+            if (Vista) Vista.ataque.text = value.ToString();
+            else _DPField.text = value.ToString();
         }
 
     }

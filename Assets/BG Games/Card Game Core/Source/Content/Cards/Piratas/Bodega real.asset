@@ -16,7 +16,7 @@ MonoBehaviour:
   <Hero>k__BackingField: {fileID: 0}
   <GoldPrice>k__BackingField: 2
   nombre: Bodega real
-  descripcion: Genera 3 de maná al inicio de cada turno propio.
+  descripcion: Genera {mana} de maná al inicio de cada turno propio.
   tieneAnimacion: 0
   referenciaAnimacion: {fileID: 0}
   <ManaGenerado>k__BackingField: 3
