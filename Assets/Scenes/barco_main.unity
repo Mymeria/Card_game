@@ -231,6 +231,122 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 27074299}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &101851611
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1443434587}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 803c5b36466db17448bde4a55383caba, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.52
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 803c5b36466db17448bde4a55383caba, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.00000011920929
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 803c5b36466db17448bde4a55383caba, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 10.05
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 803c5b36466db17448bde4a55383caba, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.00000031292436
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 803c5b36466db17448bde4a55383caba, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 803c5b36466db17448bde4a55383caba, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 803c5b36466db17448bde4a55383caba, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 803c5b36466db17448bde4a55383caba, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 803c5b36466db17448bde4a55383caba, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -180
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 803c5b36466db17448bde4a55383caba, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 803c5b36466db17448bde4a55383caba, type: 3}
+      propertyPath: m_Name
+      value: cofre
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 803c5b36466db17448bde4a55383caba, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 101851615}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 803c5b36466db17448bde4a55383caba, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 101851614}
+  m_SourcePrefab: {fileID: 100100000, guid: 803c5b36466db17448bde4a55383caba, type: 3}
+--- !u!4 &101851612 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 803c5b36466db17448bde4a55383caba, type: 3}
+  m_PrefabInstance: {fileID: 101851611}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &101851613 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 803c5b36466db17448bde4a55383caba, type: 3}
+  m_PrefabInstance: {fileID: 101851611}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &101851614
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 101851613}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.7540282, y: 1.0510623, z: 1.0675182}
+  m_Center: {x: 0.00000046947375, y: 0.52553076, z: 0.01176548}
+--- !u!114 &101851615
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 101851613}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75e166c335ef84641b49177d274581d9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Barco.BarcoEstacion
+  tipo: 1
+  abrir: {fileID: -7155304177735729729, guid: 803c5b36466db17448bde4a55383caba, type: 3}
+  cerrar: {fileID: 8962788309912218354, guid: 803c5b36466db17448bde4a55383caba, type: 3}
+  materialMano: {fileID: 2100000, guid: baf423d57afb9e84bb8ac6a184cb1835, type: 2}
+  manoCofre: {fileID: 919132149155446097, guid: 249a404a1209c8e44b5bf1c5d2ab88df, type: 3}
+  salidaMano: {fileID: -5464800096550282998, guid: 249a404a1209c8e44b5bf1c5d2ab88df, type: 3}
+  titulo: Abrir cofre
+  alInteractuar:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &140260127
 GameObject:
   m_ObjectHideFlags: 0
@@ -2143,7 +2259,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f22a99b01f8559945a0bac1e99f95606, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Barco.BarcoJugador
   vista: {fileID: 1964332941}
   dueloPrefab: {fileID: 6978920659090856366, guid: 9deab5d9d93fdf140ace5a96bb8c993d, type: 3}
@@ -2212,7 +2328,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1194021030
 Transform:
   m_ObjectHideFlags: 0
@@ -2242,10 +2358,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 75e166c335ef84641b49177d274581d9, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Barco.BarcoEstacion
   tipo: 1
-  tapa: {fileID: 1961571772}
+  abrir: {fileID: 0}
+  cerrar: {fileID: 0}
+  materialMano: {fileID: 0}
+  manoCofre: {fileID: 0}
   titulo: Abrir cofre
   alInteractuar:
     m_PersistentCalls:
@@ -2355,10 +2474,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 75e166c335ef84641b49177d274581d9, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Barco.BarcoEstacion
   tipo: 2
-  tapa: {fileID: 0}
+  abrir: {fileID: 0}
+  cerrar: {fileID: 0}
+  materialMano: {fileID: 0}
+  manoCofre: {fileID: 0}
   titulo: Jugar contra la IA
   alInteractuar:
     m_PersistentCalls:
@@ -2648,6 +2770,7 @@ Transform:
   m_Children:
   - {fileID: 2067819224}
   - {fileID: 1194021030}
+  - {fileID: 101851612}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1638499676
@@ -3838,10 +3961,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 75e166c335ef84641b49177d274581d9, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Barco.BarcoEstacion
   tipo: 0
-  tapa: {fileID: 0}
+  abrir: {fileID: 0}
+  cerrar: {fileID: 0}
+  materialMano: {fileID: 0}
+  manoCofre: {fileID: 0}
   titulo: Preparar mazos
   alInteractuar:
     m_PersistentCalls:

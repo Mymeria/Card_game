@@ -4,7 +4,7 @@ using UnityEditor.AddressableAssets;
 using UnityEngine;
 
 [CustomEditor(typeof(CartaBase), true)]
-public sealed class EditorPirata : Editor
+public class EditorPirata : Editor
 {
     private Texture2D imagen;
 
@@ -13,8 +13,8 @@ public sealed class EditorPirata : Editor
         if (imagen) DestroyImmediate(imagen);
     }
 
-    private void OnDisable() => LimpiarVista();
-    private void OnProjectChange() => LimpiarVista();
+    protected void OnDisable() => LimpiarVista();
+    protected void OnProjectChange() => LimpiarVista();
     public override bool HasPreviewGUI() => !Application.isPlaying;
 
     public override void OnPreviewGUI(Rect area, GUIStyle fondo)
@@ -37,7 +37,7 @@ public sealed class EditorPirata : Editor
                 lienzo.worldCamera = cam;
                 var rect = (RectTransform)raiz.transform;
                 rect.sizeDelta = new Vector2(300,456);
-                Barco.VistaCarta.Crear(rect,(CartaBase)target);
+                Barco.VistaCarta.Crear(rect,(DeckCardInfo)target);
                 Canvas.ForceUpdateCanvases();
                 render.Render(true);
                 imagen = render.EndStaticPreview();
@@ -56,11 +56,11 @@ public sealed class EditorPirata : Editor
     public override void OnInspectorGUI()
     {
         serializedObject.Update();
-        var carta = (CartaBase)target;
+        var carta = (DeckCardInfo)target;
         EditorGUILayout.LabelField("Carta pirata", EditorStyles.boldLabel);
         EditorGUILayout.PropertyField(serializedObject.FindProperty("nombre"));
         EditorGUILayout.PropertyField(serializedObject.FindProperty("descripcion"), new GUIContent("Descripción"));
-        string claves = carta is CartaAtaque ? "{daño}" : carta is CartaManaNormal
+        string claves = carta is CartaCriatura ? "{ataque}, {vida}, {coste}" : carta is CartaAtaque ? "{daño}" : carta is CartaManaNormal
             ? "{mana}" : "{dado}, {min}, {max}, {bonus}";
         EditorGUILayout.HelpBox("Valores automáticos en la descripción: " + claves, MessageType.None);
         Mostrar("Image", "Arte");
@@ -86,18 +86,33 @@ public sealed class EditorPirata : Editor
         Mostrar("Hero", "Héroe (vacío = todos)");
         Mostrar("GoldPrice", "Oro (0 = disponible)");
         Campo("GoldPrice").intValue = Mathf.Max(0, Campo("GoldPrice").intValue);
-        Mostrar("SFX", "Sonido");
-        var animar = serializedObject.FindProperty("tieneAnimacion");
-        EditorGUILayout.PropertyField(animar, new GUIContent("Tiene animación"));
-        if (animar.boolValue)
-            EditorGUILayout.PropertyField(serializedObject.FindProperty("referenciaAnimacion"), new GUIContent("Prefab con Animator"));
+        if (carta is CartaCriatura)
+        {
+            Mostrar("DP", "Ataque");
+            Mostrar("HP", "Vida");
+            Campo("DP").intValue = Mathf.Max(0, Campo("DP").intValue);
+            Campo("HP").intValue = Mathf.Max(1, Campo("HP").intValue);
+            var logica = Campo("LogicFactory");
+            if (!logica.objectReferenceValue)
+                logica.objectReferenceValue = AssetDatabase.LoadAssetAtPath<BG_Games.Card_Game_Core.Cards.UnitLogic.Basic.UnitLogicFactory>(
+                    AssetDatabase.GUIDToAssetPath("58d13aee5df7e1a49b48882496eee93c"));
+            Mostrar("LogicFactory", "Comportamiento");
+        }
+        else
+        {
+            Mostrar("SFX", "Sonido");
+            var animar = serializedObject.FindProperty("tieneAnimacion");
+            EditorGUILayout.PropertyField(animar, new GUIContent("Tiene animación"));
+            if (animar.boolValue)
+                EditorGUILayout.PropertyField(serializedObject.FindProperty("referenciaAnimacion"), new GUIContent("Prefab con Animator"));
+        }
         Campo("Race").intValue = (int)CardRace.Neutral;
         string guid = AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(carta));
         Campo("Id").stringValue = guid;
         if (serializedObject.ApplyModifiedProperties()) LimpiarVista();
         EditorGUILayout.LabelField("Texto final", carta.DescripcionVisible, EditorStyles.wordWrappedLabel);
         if (GUILayout.Button("Editar plantilla y marcos"))
-            AssetDatabase.OpenAsset(Resources.Load<GameObject>("CartaModular"));
+            AssetDatabase.OpenAsset(Resources.Load<GameObject>(Barco.VistaCarta.Plantilla(carta)));
 
         var settings = AddressableAssetSettingsDefaultObject.Settings;
         var grupo = settings?.FindGroup("Neutral Cards");
@@ -120,3 +135,6 @@ public sealed class EditorPirata : Editor
         }
     }
 }
+
+[CustomEditor(typeof(CartaCriatura))]
+public sealed class EditorCriatura : EditorPirata { }

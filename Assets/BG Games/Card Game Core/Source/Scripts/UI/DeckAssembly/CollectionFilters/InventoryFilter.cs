@@ -14,7 +14,7 @@ namespace BG_Games.Card_Game_Core.UI.DeckAssembly.CollectionFilters
         
         public bool Filter(CardInfo info)
         {
-            return info is CartaBase { GoldPrice: 0 } || _inventoryData.Cards.Contains(info.Id);
+            return info is ICartaPirata { GoldPrice: 0 } || _inventoryData.Cards.Contains(info.Id);
         }
     }
 }

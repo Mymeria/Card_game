@@ -123,7 +123,7 @@ namespace Barco
                 Capturar(false);
                 if (objetivo.Accion == BarcoEstacion.Tipo.Cofre)
                 {
-                    cofre.Abrir(objetivo.Tapa, () => Capturar(true));
+                    cofre.Abrir(objetivo, () => Capturar(true));
                     return;
                 }
                 if (objetivo.Accion == BarcoEstacion.Tipo.Partida)

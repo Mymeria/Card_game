@@ -2,8 +2,10 @@ using UnityEngine;
 
 namespace BG_Games.Card_Game_Core.Cards.Info
 {
+    public interface ICartaPirata { int GoldPrice { get; } }
+
     // Reutiliza la presentación y el arrastre de Spell2D y SpellUI.
-    public abstract class CartaBase : SpellCardInfo
+    public abstract class CartaBase : SpellCardInfo, ICartaPirata
     {
         [SerializeField] private string nombre;
         [SerializeField, TextArea(2, 5)] private string descripcion;

@@ -7,11 +7,17 @@ namespace Barco
     {
         public enum Tipo { Mesa, Cofre, Partida }
         [SerializeField] private Tipo tipo;
-        [SerializeField] private Transform tapa;
+        [Header("Cofre")]
+        [SerializeField] private AnimationClip abrir, cerrar;
+        [SerializeField] private Material materialMano;
+        public AnimationClip Apertura => abrir;
+        public AnimationClip Cierre => cerrar;
+        public Material MaterialMano => materialMano;
         public Tipo Accion => tipo;
         [SerializeField] private GameObject manoCofre;
+        [SerializeField] private AnimationClip salidaMano;
+        public AnimationClip SalidaMano => salidaMano;
         public GameObject ManoCofre => manoCofre;
-        public Transform Tapa => tapa;
         [SerializeField] private string titulo;
         [SerializeField] private UnityEvent alInteractuar = new UnityEvent();
 

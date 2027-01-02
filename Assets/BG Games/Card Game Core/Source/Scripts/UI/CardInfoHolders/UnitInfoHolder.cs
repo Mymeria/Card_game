@@ -38,13 +38,13 @@ namespace BG_Games.Card_Game_Core.UI.CardInfoHolders
 
         public void ChangeHP(int value)
         {
-            if (Vista) Vista.vida.text = value.ToString();
+            if (Vista) Vista.vida.text = $"VIDA {value}";
             else _HPField.text = value.ToString();
         }
 
         public void ChangeDP(int value)
         {
-            if (Vista) Vista.ataque.text = value.ToString();
+            if (Vista) Vista.ataque.text = $"ATQ {value}";
             else _DPField.text = value.ToString();
         }
 

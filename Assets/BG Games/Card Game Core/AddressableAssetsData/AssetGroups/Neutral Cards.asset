@@ -120,6 +120,13 @@ MonoBehaviour:
     - card
     - neutral
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 42baa67f88bf1924f909f5ba4b406a6e
+    m_Address: 42baa67f88bf1924f909f5ba4b406a6e
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - card
+    - neutral
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: 85af52cc6aa0152428ca693fbc47ce2c, type: 2}
   m_SchemaSet:

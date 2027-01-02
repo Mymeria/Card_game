@@ -215,7 +215,7 @@ namespace BG_Games.Card_Game_Core.UI.DeckAssembly
 
         private void SaveDeck()
         {
-            if (_deck.IsFull() && _definiciones.Values.Any(c => c is CartaBase)
+            if (_deck.IsFull() && _definiciones.Values.Any(c => c is ICartaPirata)
                 && !_definiciones.Values.Any(c => c is CartaMana && c.Cost == 0))
             {
                 _deckFullness.text = "Falta fuente de coste 0";

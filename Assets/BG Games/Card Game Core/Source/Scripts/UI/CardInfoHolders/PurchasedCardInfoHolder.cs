@@ -33,7 +33,7 @@ namespace BG_Games.Card_Game_Core.UI.CardInfoHolders
             if(!(info is DeckCardInfo deckCardInfo)) 
                 return;
             
-            if (info is CartaBase { GoldPrice: 0 } || _panelPrefab == null || _inventory.ContainsCardId(info.Id))
+            if (info is ICartaPirata { GoldPrice: 0 } || _panelPrefab == null || _inventory.ContainsCardId(info.Id))
                 return;
 
             PurchasedCardInfoPanel panel =

@@ -11,14 +11,17 @@ namespace Barco
         public Sprite comun, rara, epica, legendaria, reverso;
         [Header("Capas de la plantilla")]
         public Image frente, dorso, marco, insignia;
-        public RawImage ilustracion;
+        public RawImage ilustracion, frontCard;
         public GameObject adornos, rosa, nueva;
         public TMP_Text titulo, descripcion, coste, tipo, rareza, ataque, vida;
         private RawImage foil;
 
+        public static string Plantilla(CardInfo carta) =>
+            carta is CartaCriatura ? "CriaturaModular" : "CartaModular";
+
         public static VistaCarta Crear(RectTransform padre, CardInfo carta, bool esNueva = false)
         {
-            var vista = Instantiate(Resources.Load<VistaCarta>("CartaModular"), padre, false);
+            var vista = Instantiate(Resources.Load<VistaCarta>(Plantilla(carta)), padre, false);
             var rect = (RectTransform)vista.transform;
             var escala = padre.rect.size / rect.sizeDelta;
             rect.localScale = new Vector3(escala.x,escala.y,1);
@@ -38,7 +41,8 @@ namespace Barco
             rareza.text = nombre;
             rareza.color = insignia.color = color;
             frente.color = sprite ? new Color32(10,30,37,255) : color;
-            adornos.SetActive(!sprite);
+            adornos.SetActive(!sprite && !frontCard);
+            if (frontCard) frontCard.enabled = !sprite;
             marco.sprite = sprite;
             marco.enabled = sprite;
             dorso.sprite = reverso;
@@ -63,14 +67,15 @@ namespace Barco
                 CartaAtaque => "ATAQUE",
                 CartaManaNormal => "MANÁ",
                 CartaManaArriesgado => "MANÁ ARRIESGADO",
+                CartaCriatura => "CRIATURA",
                 UnitCardInfo => "UNIDAD",
                 HeroCardInfo => "HÉROE",
                 _ => "HECHIZO"
             };
             ataque.transform.parent.gameObject.SetActive(carta is UnitCardInfo);
             vida.transform.parent.gameObject.SetActive(carta is UnitCardInfo || carta is HeroCardInfo);
-            if (carta is UnitCardInfo u) { ataque.text = u.DP.ToString(); vida.text = u.HP.ToString(); }
-            if (carta is HeroCardInfo heroe) vida.text = heroe.HP.ToString();
+            if (carta is UnitCardInfo u) { ataque.text = $"ATQ {u.DP}"; vida.text = $"VIDA {u.HP}"; }
+            if (carta is HeroCardInfo heroe) vida.text = $"VIDA {heroe.HP}";
             ActualizarTexto(carta);
             if (Application.isPlaying) foil = FoilCartas.Configurar(foil, frente, carta.Rarity);
             Mostrar(true);
